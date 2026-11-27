@@ -4,8 +4,27 @@ export type NewSessionSettings = { prompt?: string; sandbox?: string };
 export type SearchSettings = { query?: string };
 export type SandboxSettings = { sandbox?: string };
 export type CannedPromptSettings = { sandbox?: string; prompt?: string; folder?: string; ask?: boolean };
+/** `project` is a `projectValue`: projects saved before names had to be unique can share one, so it keeps the sandbox. */
+export type ProjectSettings = { project?: string };
 
 const chooseSandbox = { problem: "Choose a sandbox for this key." };
+
+// Narwhal lists projects as tab-separated lines, so neither part holds a tab.
+export function projectValue(project: { name: string; sandbox: string }): string {
+	return `${project.sandbox}\t${project.name}`;
+}
+
+export function readProjectValue(value: string | undefined): { name: string; sandbox: string } | undefined {
+	const [sandbox, name, ...rest] = (value ?? "").split("\t");
+	return name && sandbox && rest.length === 0 ? { name, sandbox } : undefined;
+}
+
+export function projectCommand(settings: ProjectSettings): Command {
+	const project = readProjectValue(settings.project);
+	return project === undefined
+		? { problem: "Choose a project for this key." }
+		: { words: ["project", project.name, "--sandbox", project.sandbox] };
+}
 
 function filled(value: string | undefined): string | undefined {
 	return value?.trim() ? value.trim() : undefined;

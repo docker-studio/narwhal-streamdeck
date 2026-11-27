@@ -10,7 +10,7 @@ offers. Phase 2, a separate spec, adds read-only "needs you" and session status 
 
 | Question | Decision |
 |---|---|
-| Scope | Phase 1: seven keys on today's scripting surface. Phase 2: "needs you" and session status, after Narwhal exposes them. |
+| Scope | Phase 1: eight keys on today's scripting surface (Open Project needs Narwhal's `projects` and `project`, from [#484](https://github.com/docker/narwhal/pull/484)). Phase 2: "needs you" and session status, after Narwhal exposes them. |
 | Repository | `github.com/docker-studio/narwhal-streamdeck`, internal. |
 | SDK | `@elgato/streamdeck` 3, TypeScript, bundled with Rollup; `SDKVersion` 3, Stream Deck 7.1 or later, Node 24, macOS only. |
 | Plugin id | `com.docker.narwhal.streamdeck`. |
@@ -18,7 +18,7 @@ offers. Phase 2, a separate spec, adds read-only "needs you" and session status 
 | Launching Narwhal | Pressing a key may launch Narwhal. Status polling never does. |
 | Canned prompt confirmation | A per-key "Ask before starting" checkbox, off by default. |
 | Settings panels | `sdpi-components` v4, kept in the plugin folder, not loaded from the web. |
-| Icons | Plugin icon and the Open Narwhal key: Narwhal's app icon. Other key images, and all list icons: the SF Symbol Narwhal shows for the command (New Session `plus.bubble`, Search `magnifyingglass`, Canned Prompt `text.cursor` as on "Run prompt", Sandbox `shippingbox`, Artifacts `square.stack.3d.up`, Quick Panel `rectangle.center.inset.filled`, Open Narwhal's list icon `macwindow`), rendered by `scripts/icons.swift` as PNGs. On keys the symbol is white on the app icon's tile, a rounded square in its blue gradient with black around it, so every key looks like the Open Narwhal key. The plugin runs only on macOS, the platform the SF Symbols licence covers. The category icon is Lucide's bot, since Narwhal has no monochrome mark. |
+| Icons | Plugin icon and the Open Narwhal key: Narwhal's app icon. Other key images, and all list icons: the SF Symbol Narwhal shows for the command (New Session `plus.bubble`, Search `magnifyingglass`, Canned Prompt `text.cursor` as on "Run prompt", Sandbox `shippingbox`, Open Project `rectangle.stack` (`Project.symbol`), Artifacts `square.stack.3d.up`, Quick Panel `rectangle.center.inset.filled`, Open Narwhal's list icon `macwindow`), rendered by `scripts/icons.swift` as PNGs. On keys the symbol is white on the app icon's tile, a rounded square in its blue gradient with black around it, so every key looks like the Open Narwhal key. The plugin runs only on macOS, the platform the SF Symbols licence covers. The category icon is Lucide's bot, since Narwhal has no monochrome mark. |
 
 ## Keys
 
@@ -29,6 +29,7 @@ offers. Phase 2, a separate spec, adds read-only "needs you" and session status 
 | Search | query (optional) | `search [Q]` | its icon |
 | Canned Prompt | sandbox, prompt (both required), folder (optional), Ask before starting (off) | `start --sandbox S --prompt P [--folder F] [-y]`; a check mark when it started | its icon |
 | Sandbox | sandbox (required) | `open --sandbox S` | its agent and state on the image; the title is yours to set |
+| Open Project | project (required), from `projects`, grouped by sandbox | `project NAME --sandbox S` | its icon |
 | Artifacts | none | `artifacts` | its icon |
 | Quick Panel | none | `quick-panel` | its icon |
 

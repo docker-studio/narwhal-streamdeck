@@ -105,6 +105,22 @@
 			]
 		},
 		{
+			"Name": "Open Project",
+			"UUID": "com.docker.narwhal.streamdeck.project",
+			"Icon": "imgs/actions/project/icon",
+			"Tooltip": "Opens a project's page in Narwhal.",
+			"PropertyInspectorPath": "ui/project.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/project/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
 			"Name": "Artifacts",
 			"UUID": "com.docker.narwhal.streamdeck.artifacts",
 			"Icon": "imgs/actions/artifacts/icon",

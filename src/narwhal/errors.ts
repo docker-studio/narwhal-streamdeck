@@ -32,7 +32,8 @@ export function parseOsascriptError(stderr: string): NarwhalError {
 	if (notInstalledNumbers.has(number) || /Can.t get application/.test(message)) {
 		return new NarwhalError("unavailable", "Narwhal isn't installed.");
 	}
-	if (tooOldNumbers.has(number)) {
+	// A Narwhal from before a command was added answers with its usage.
+	if (tooOldNumbers.has(number) || message.startsWith("Unknown command ")) {
 		return new NarwhalError("unavailable", "This version of Narwhal can't be driven from Stream Deck. Update Narwhal.");
 	}
 	return new NarwhalError("failed", message);

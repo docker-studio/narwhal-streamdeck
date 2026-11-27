@@ -8,11 +8,13 @@ import {
 	type Command,
 	newSessionCommand,
 	type NewSessionSettings,
+	projectCommand,
+	type ProjectSettings,
 	searchCommand,
 	type SearchSettings
 } from "../keys/commands";
 import type { NarwhalClient } from "../narwhal/client";
-import { answerSandboxList, CommandAction, press } from "./command-action";
+import { answerProjectList, answerSandboxList, CommandAction, press } from "./command-action";
 
 @action({ UUID: "com.docker.narwhal.streamdeck.open" })
 export class OpenNarwhal extends SingletonAction {
@@ -58,6 +60,19 @@ export class CannedPrompt extends CommandAction<CannedPromptSettings> {
 
 	override async onSendToPlugin(ev: SendToPluginEvent<JsonValue, CannedPromptSettings>): Promise<void> {
 		await answerSandboxList(ev, this.client, false);
+	}
+}
+
+@action({ UUID: "com.docker.narwhal.streamdeck.project" })
+export class OpenProject extends CommandAction<ProjectSettings> {
+	protected readonly name = "Open Project";
+
+	protected command(settings: ProjectSettings): Command {
+		return projectCommand(settings);
+	}
+
+	override async onSendToPlugin(ev: SendToPluginEvent<JsonValue, ProjectSettings>): Promise<void> {
+		await answerProjectList(ev, this.client);
 	}
 }
 

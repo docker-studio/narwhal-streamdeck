@@ -2,9 +2,10 @@ import streamDeck, { type KeyAction, type KeyDownEvent, type SendToPluginEvent, 
 import type { JsonObject, JsonValue } from "@elgato/utils";
 
 import { type Command } from "../keys/commands";
-import { sandboxItems } from "../keys/inspector";
+import { projectItems, sandboxItems } from "../keys/inspector";
 import type { NarwhalClient } from "../narwhal/client";
 import { NarwhalError } from "../narwhal/errors";
+import { parseProjectLines } from "../narwhal/projects";
 import { parseSandboxLines } from "../narwhal/sandboxes";
 
 /** Runs `work` for a key press: a declined start shows nothing; any other failure shows the alert and is logged. */
@@ -42,6 +43,22 @@ export async function answerSandboxList(
 	}
 	const settings = await ev.action.getSettings();
 	await streamDeck.ui.sendToPropertyInspector({ event: "sandboxes", items: sandboxItems(result, settings.sandbox, allowNone) });
+}
+
+/** Answers a settings panel's `sdpi-select datasource="projects"`. */
+export async function answerProjectList(ev: SendToPluginEvent<JsonValue, { project?: string }>, client: NarwhalClient): Promise<void> {
+	const payload = ev.payload;
+	if (typeof payload !== "object" || payload === null || Array.isArray(payload) || payload.event !== "projects") {
+		return;
+	}
+	let result: Parameters<typeof projectItems>[0];
+	try {
+		result = { projects: parseProjectLines(await client.run(["projects"])) };
+	} catch (error) {
+		result = { problem: error instanceof Error ? error.message : String(error) };
+	}
+	const settings = await ev.action.getSettings();
+	await streamDeck.ui.sendToPropertyInspector({ event: "projects", items: projectItems(result, settings.project) });
 }
 
 /** A key that sends one command built from its settings. */

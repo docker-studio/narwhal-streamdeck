@@ -14,6 +14,7 @@ things and starts sessions, but it can't approve or deny what an agent asks.
 | Search | Opens search, with the key's text if it has any. |
 | Canned Prompt | Starts a session in a running sandbox with the key's prompt, and an optional folder. Shows a check mark once it started. Turn on "Ask before starting" to have Narwhal confirm first. |
 | Sandbox | Shows the sandbox's agent mark, as Narwhal's sidebar does, with a dot for whether it's running, and opens it when pressed. |
+| Open Project | Opens a project's page. Choose the project from Narwhal's list, grouped by sandbox. |
 | Artifacts | Opens Artifacts. |
 | Quick Panel | Opens the quick panel. |
 

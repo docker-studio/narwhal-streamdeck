@@ -1,6 +1,19 @@
 import { describe, expect, it } from "vitest";
 
-import { cannedPromptCommand, newSessionCommand, sandboxCommand, searchCommand } from "../src/keys/commands";
+import { cannedPromptCommand, newSessionCommand, projectCommand, projectValue, sandboxCommand, searchCommand } from "../src/keys/commands";
+
+describe("projectCommand", () => {
+	it("opens the chosen project in its sandbox", () => {
+		expect(projectCommand({ project: projectValue({ name: "Billing", sandbox: "api" }) })).toEqual({
+			words: ["project", "Billing", "--sandbox", "api"]
+		});
+	});
+
+	it("needs a project", () => {
+		expect(projectCommand({})).toEqual({ problem: "Choose a project for this key." });
+		expect(projectCommand({ project: "not a project value" })).toEqual({ problem: "Choose a project for this key." });
+	});
+});
 
 describe("newSessionCommand", () => {
 	it("opens a blank start page with no settings", () => {

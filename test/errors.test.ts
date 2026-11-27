@@ -37,6 +37,16 @@ describe("parseOsascriptError", () => {
 		);
 	});
 
+	it("says Narwhal needs updating when it doesn't know the command", () => {
+		const error = parseOsascriptError(
+			"63:79: execution error: Narwhal got an error: Unknown command projects\nusage: narwhal new [--prompt TEXT] [--sandbox NAME] [--file PATH ...]\n       narwhal sandboxes (-1)\n"
+		);
+
+		expect(error).toEqual(
+			new NarwhalError("unavailable", "This version of Narwhal can't be driven from Stream Deck. Update Narwhal.")
+		);
+	});
+
 	it("falls back to the raw text when there is no error number", () => {
 		const error = parseOsascriptError("something odd\n");
 

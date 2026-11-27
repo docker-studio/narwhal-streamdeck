@@ -13,6 +13,7 @@ let symbols: [(action: String, symbol: String, key: Bool)] = [
     ("search", "magnifyingglass", true), // Go > Search…
     ("canned-prompt", "text.cursor", true), // Run prompt, on a sandbox in the sidebar
     ("sandbox", "shippingbox", true), // Go > Sandboxes
+    ("project", "rectangle.stack", true), // Projects, in the navigation rail (Project.symbol)
     ("artifacts", "square.stack.3d.up", true), // Go > Artifacts
     ("quick-panel", "rectangle.center.inset.filled", true), // Quick Panel, in the menu bar menu
 ]
