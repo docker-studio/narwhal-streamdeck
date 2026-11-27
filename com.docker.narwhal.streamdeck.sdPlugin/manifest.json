@@ -1,0 +1,89 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "Narwhal",
+	"Version": "0.1.0.0",
+	"Author": "Docker",
+	"Description": "Open Narwhal, start sessions, and watch your Docker Sandboxes from Stream Deck.",
+	"URL": "https://github.com/docker-studio/narwhal-streamdeck",
+	"UUID": "com.docker.narwhal.streamdeck",
+	"Category": "Narwhal",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"Icon": "imgs/plugin/marketplace",
+	"CodePath": "bin/plugin.js",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "14"
+		}
+	],
+	"Nodejs": {
+		"Version": "24"
+	},
+	"Actions": [
+		{
+			"Name": "Open Narwhal",
+			"UUID": "com.docker.narwhal.streamdeck.open",
+			"Icon": "imgs/actions/open/icon",
+			"Tooltip": "Opens Narwhal, or brings it to the front.",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/open/key", "TitleAlignment": "bottom" }]
+		},
+		{
+			"Name": "New Session",
+			"UUID": "com.docker.narwhal.streamdeck.new-session",
+			"Icon": "imgs/actions/new-session/icon",
+			"Tooltip": "Opens Narwhal's start page, filled in with this key's prompt and sandbox. You press Start.",
+			"PropertyInspectorPath": "ui/new-session.html",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/new-session/key", "TitleAlignment": "bottom" }]
+		},
+		{
+			"Name": "Search",
+			"UUID": "com.docker.narwhal.streamdeck.search",
+			"Icon": "imgs/actions/search/icon",
+			"Tooltip": "Opens search in Narwhal.",
+			"PropertyInspectorPath": "ui/search.html",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/search/key", "TitleAlignment": "bottom" }]
+		},
+		{
+			"Name": "Canned Prompt",
+			"UUID": "com.docker.narwhal.streamdeck.canned-prompt",
+			"Icon": "imgs/actions/canned-prompt/icon",
+			"Tooltip": "Starts a session in a running sandbox with this key's prompt.",
+			"PropertyInspectorPath": "ui/canned-prompt.html",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/canned-prompt/key", "TitleAlignment": "bottom" }]
+		},
+		{
+			"Name": "Sandbox",
+			"UUID": "com.docker.narwhal.streamdeck.sandbox",
+			"Icon": "imgs/actions/sandbox/icon",
+			"Tooltip": "Shows whether a sandbox is running, and opens it in Narwhal.",
+			"PropertyInspectorPath": "ui/sandbox.html",
+			"Controllers": ["Keypad"],
+			"SupportedInMultiActions": false,
+			"States": [{ "Image": "imgs/actions/sandbox/key", "TitleAlignment": "bottom" }]
+		},
+		{
+			"Name": "Artifacts",
+			"UUID": "com.docker.narwhal.streamdeck.artifacts",
+			"Icon": "imgs/actions/artifacts/icon",
+			"Tooltip": "Opens Artifacts in Narwhal.",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/artifacts/key", "TitleAlignment": "bottom" }]
+		},
+		{
+			"Name": "Quick Panel",
+			"UUID": "com.docker.narwhal.streamdeck.quick-panel",
+			"Icon": "imgs/actions/quick-panel/icon",
+			"Tooltip": "Opens Narwhal's quick panel.",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/quick-panel/key", "TitleAlignment": "bottom" }]
+		}
+	]
+}

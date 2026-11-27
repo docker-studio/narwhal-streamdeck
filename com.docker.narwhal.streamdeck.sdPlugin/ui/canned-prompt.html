@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<title>Canned Prompt</title>
+		<meta charset="utf-8" />
+		<script src="sdpi-components.js"></script>
+	</head>
+
+	<body>
+		<sdpi-item label="Sandbox">
+			<sdpi-select setting="sandbox" datasource="sandboxes" loading="Asking Narwhal…" placeholder="Choose a sandbox"></sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Prompt">
+			<sdpi-textarea setting="prompt" rows="5" placeholder="Review the open pull request"></sdpi-textarea>
+		</sdpi-item>
+		<sdpi-item label="Folder">
+			<sdpi-textfield setting="folder" placeholder="Optional, such as ~/src/api"></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="Confirm">
+			<sdpi-checkbox setting="ask" label="Ask before starting"></sdpi-checkbox>
+		</sdpi-item>
+	</body>
+</html>
