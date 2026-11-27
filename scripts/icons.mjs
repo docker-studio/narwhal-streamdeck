@@ -28,7 +28,7 @@ function keyImage(glyph) {
 	return (
 		`<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">` +
 		`<rect width="144" height="144" fill="${blue}"/>` +
-		`<g transform="translate(42 28) scale(2.5)" ${stroke}>${glyph}</g></svg>\n`
+		`<g transform="translate(42 42) scale(2.5)" ${stroke}>${glyph}</g></svg>\n`
 	);
 }
 

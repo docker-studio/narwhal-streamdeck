@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { agentMarks } from "../src/keys/agent-marks";
 import type { Snapshot } from "../src/narwhal/sandboxes";
 import { sandboxKeyImage, sandboxKeyState } from "../src/keys/sandbox-key";
 
@@ -47,17 +48,31 @@ describe("sandboxKeyState", () => {
 });
 
 describe("sandboxKeyImage", () => {
-	it("shows the agent and a dot coloured by status", () => {
-		const running = svg(sandboxKeyImage({ kind: "sandbox", status: "running", agent: "Claude Code" }));
-		const stopped = svg(sandboxKeyImage({ kind: "sandbox", status: "stopped", agent: "Codex" }));
+	it("draws the agent's mark in its brand colour, with a green dot when running", () => {
+		const image = svg(sandboxKeyImage({ kind: "sandbox", status: "running", agent: "Claude Code" }));
+		const claude = agentMarks["Claude Code"].mark;
 
-		expect(running).toMatch(/^<svg [^>]*viewBox="0 0 144 144"[\s\S]*<\/svg>$/);
-		expect(running).toContain(">Claude Code</text>");
-		expect(running).not.toEqual(stopped.replace("Codex", "Claude Code"));
+		expect(image).toMatch(/^<svg [^>]*viewBox="0 0 144 144"[\s\S]*<\/svg>$/);
+		expect(image).toContain('fill="#D97757"');
+		expect(claude.type === "path" && image.includes(claude.paths[0])).toBe(true);
+		expect(image).toContain('fill="#34D399"');
+		expect(image).not.toContain('opacity="0.5"');
 	});
 
-	it("escapes the agent's name", () => {
-		expect(svg(sandboxKeyImage({ kind: "sandbox", status: "running", agent: "A&B <x>" }))).toContain(">A&amp;B &lt;x&gt;</text>");
+	it("dims the mark and greys the dot when the sandbox is stopped", () => {
+		const image = svg(sandboxKeyImage({ kind: "sandbox", status: "stopped", agent: "Codex" }));
+
+		expect(image).toContain('fill="#10A37F"');
+		expect(image).toContain('opacity="0.5"');
+		expect(image).toContain('fill="#9CA3AF"');
+	});
+
+	it("draws an agent Narwhal has no mark for as a chip", () => {
+		expect(svg(sandboxKeyImage({ kind: "sandbox", status: "unknown", agent: "Something New" }))).toContain('stroke="#8D99FF"');
+	});
+
+	it("draws Hermes as its picture", () => {
+		expect(svg(sandboxKeyImage({ kind: "sandbox", status: "running", agent: "Hermes" }))).toContain('href="data:image/png;base64,');
 	});
 
 	it("names each other state", () => {

@@ -9,7 +9,7 @@ Sandboxes at a glance.
 | New Session | Opens the start page, filled in with the key's prompt and sandbox. You press Start. |
 | Search | Opens search, with the key's text if it has any. |
 | Canned Prompt | Starts a session in a running sandbox with the key's prompt, and an optional folder. Shows a check mark once it started. Turn on "Ask before starting" to have Narwhal confirm first. |
-| Sandbox | Shows a sandbox's agent and whether it is running, and opens it when pressed. |
+| Sandbox | Shows the sandbox's agent mark, as Narwhal's sidebar does, with a dot for whether it is running, and opens it when pressed. |
 | Artifacts | Opens Artifacts. |
 | Quick Panel | Opens the quick panel. |
 
@@ -46,7 +46,9 @@ npm run pack        # dist/com.docker.narwhal.streamdeck.streamDeckPlugin
 ```
 
 Key and list icons are generated: change a glyph in `scripts/icons.mjs` and run `node scripts/icons.mjs`. The glyphs
-follow [Lucide](https://lucide.dev) (ISC). The plugin icon and the Open Narwhal key are Narwhal's app icon. `ui/sdpi-components.js` is
+follow [Lucide](https://lucide.dev) (ISC). The plugin icon and the Open Narwhal key are Narwhal's app icon. Agent marks
+are copied from Narwhal into `assets/agents` (licences in `assets/agents/LICENSES.md`); after changing one, run
+`node scripts/agent-marks.mjs` to regenerate `src/keys/agent-marks.ts`. `ui/sdpi-components.js` is
 [sdpi-components](https://sdpi-components.dev) v4.0.1, kept here so settings panels load nothing from the web.
 
 `npm audit` reports `zod` 3 under `@elgato/streamdeck`. The fix is `zod` 4, which the SDK doesn't support yet; the

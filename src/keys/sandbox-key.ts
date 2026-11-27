@@ -1,4 +1,5 @@
 import type { Snapshot } from "../narwhal/sandboxes";
+import { type AgentMark, agentMarks, fallbackAgentMark } from "./agent-marks";
 
 export type SandboxStatus = "running" | "stopped" | "unknown";
 
@@ -32,7 +33,6 @@ export function sandboxKeyState(snapshot: Snapshot | undefined, name: string | u
 	return { kind: "sandbox", status, agent: sandbox.agent };
 }
 
-const narwhalBlue = "#4553E8";
 const slate = "#2A2E40";
 const dotColors: Record<SandboxStatus, string> = { running: "#34D399", stopped: "#9CA3AF", unknown: "#FBBF24" };
 const font = `font-family="-apple-system, system-ui, sans-serif" fill="#FFFFFF"`;
@@ -46,6 +46,29 @@ function key(background: string, body: string): string {
 	return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
+// The mark fills 62% of its tile, as in Narwhal's sidebar; a picture fills the whole tile, clipped to its corners.
+function markBody({ color, mark }: AgentMark): string {
+	const place = `x="48.5" y="48.5" width="47" height="47"`;
+	switch (mark.type) {
+		case "path":
+			return (
+				`<svg ${place} viewBox="${mark.viewBox}"><g fill="${color}"${mark.evenOdd ? ` fill-rule="evenodd"` : ""}>` +
+				mark.paths.map((d) => `<path d="${d}"/>`).join("") +
+				`</g></svg>`
+			);
+		case "stroke":
+			return (
+				`<svg ${place} viewBox="0 0 24 24"><g fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` +
+				`${mark.body}</g></svg>`
+			);
+		case "picture":
+			return (
+				`<clipPath id="tile"><rect x="34" y="34" width="76" height="76" rx="18"/></clipPath>` +
+				`<image href="${mark.href}" x="34" y="34" width="76" height="76" clip-path="url(#tile)"/>`
+			);
+	}
+}
+
 function message(lines: string[], opacity = 1): string {
 	const top = 72 - (lines.length - 1) * 12;
 	const spans = lines.map((line, index) => `<tspan x="72" y="${top + index * 24}">${escape(line)}</tspan>`).join("");
@@ -54,13 +77,15 @@ function message(lines: string[], opacity = 1): string {
 
 export function sandboxKeyImage(state: SandboxKeyState): string {
 	switch (state.kind) {
-		case "sandbox":
+		case "sandbox": {
+			const agent = agentMarks[state.agent] ?? fallbackAgentMark;
+			const tile = `<rect x="34" y="34" width="76" height="76" rx="18" fill="${agent.color}" fill-opacity="0.16"/>${markBody(agent)}`;
 			return key(
-				state.status === "running" ? narwhalBlue : slate,
-				`<text ${font} x="72" y="36" font-size="18" text-anchor="middle" opacity="0.85">${escape(state.agent)}</text>` +
-					`<circle cx="38" cy="72" r="10" fill="${dotColors[state.status]}"/>` +
-					`<text ${font} x="56" y="79" font-size="20" font-weight="600">${state.status}</text>`
+				slate,
+				(state.status === "stopped" ? `<g opacity="0.5">${tile}</g>` : tile) +
+					`<circle cx="106" cy="38" r="10" fill="${dotColors[state.status]}" stroke="${slate}" stroke-width="4"/>`
 			);
+		}
 		case "missing":
 			return message(["Not found"]);
 		case "narwhal-off":
