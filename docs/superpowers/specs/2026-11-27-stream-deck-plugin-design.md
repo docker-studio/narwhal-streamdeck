@@ -18,7 +18,7 @@ offers. Phase 2, a separate spec, adds read-only "needs you" and session status 
 | Launching Narwhal | Pressing a key may launch Narwhal. Status polling never does. |
 | Canned prompt confirmation | A per-key "Ask before starting" checkbox, off by default. |
 | Settings panels | `sdpi-components` v4, kept in the plugin folder, not loaded from the web. |
-| Icons | Plugin icon and the Open Narwhal key: Narwhal's app icon. Other key images, and all list icons: the SF Symbol Narwhal shows for the command (New Session `plus.bubble`, Search `magnifyingglass`, Canned Prompt `text.cursor` as on "Run prompt", Sandbox `shippingbox`, Artifacts `square.stack.3d.up`, Quick Panel `rectangle.center.inset.filled`, Open Narwhal's list icon `macwindow`), rendered by `scripts/icons.swift` as PNGs, white on the blue gradient for keys. The plugin runs only on macOS, the platform the SF Symbols licence covers. The category icon is Lucide's bot, since Narwhal has no monochrome mark. |
+| Icons | Plugin icon and the Open Narwhal key: Narwhal's app icon. Other key images, and all list icons: the SF Symbol Narwhal shows for the command (New Session `plus.bubble`, Search `magnifyingglass`, Canned Prompt `text.cursor` as on "Run prompt", Sandbox `shippingbox`, Artifacts `square.stack.3d.up`, Quick Panel `rectangle.center.inset.filled`, Open Narwhal's list icon `macwindow`), rendered by `scripts/icons.swift` as PNGs. On keys the symbol is white on the app icon's tile, a rounded square in its blue gradient with black around it, so every key looks like the Open Narwhal key. The plugin runs only on macOS, the platform the SF Symbols licence covers. The category icon is Lucide's bot, since Narwhal has no monochrome mark. |
 
 ## Keys
 
@@ -50,7 +50,7 @@ A key missing a required setting shows the alert triangle when pressed and sends
 | unset | no sandbox chosen | "Choose a sandbox" |
 
 The agent's mark is drawn as Narwhal's sidebar draws it, the logo in the agent's brand colour at 62% of its tile, but the
-tile is dark and sits on the blue gradient every key has, so marks in blue brand colours still stand out. The tile is
+tile is dark and sits on the app icon's tile every key has, so marks in blue brand colours still stand out. The tile is
 centred on the key, with the status dot on its corner. Hermes is a picture filling its tile. An
 agent with no mark (Droid, Shell, or one Narwhal doesn't know) gets the glyph Narwhal uses. The marks are copied from
 Narwhal into `assets/agents` (licences in `assets/agents/LICENSES.md`); `scripts/agent-marks.mjs` pairs them with

@@ -1,5 +1,6 @@
-// Writes the action list icons (white on transparent, as Stream Deck requires) and the key images (white on the blue
-// gradient the Sandbox key also has) from the SF Symbols Narwhal shows for each command. Needs macOS 14 or later.
+// Writes the action list icons (white on transparent, as Stream Deck requires) and the key images (white on a tile like
+// Narwhal's app icon, which the Open Narwhal key shows) from the SF Symbols Narwhal shows for each command. Needs macOS
+// 14 or later.
 // Run from the repository root: swiftc -O scripts/icons.swift -o /tmp/icons && /tmp/icons
 import AppKit
 
@@ -16,21 +17,23 @@ let symbols: [(action: String, symbol: String, key: Bool)] = [
     ("quick-panel", "rectangle.center.inset.filled", true), // Quick Panel, in the menu bar menu
 ]
 
-func color(_ hex: UInt32) -> NSColor {
-    NSColor(srgbRed: CGFloat(hex >> 16 & 0xFF) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255, blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+// Everything is drawn and saved in sRGB, so the colours come out as written, matching the SVG of the Sandbox key.
+let srgb = CGColorSpace(name: CGColorSpace.sRGB)!
+
+func color(_ hex: UInt32) -> CGColor {
+    CGColor(colorSpace: srgb, components: [CGFloat(hex >> 16 & 0xFF) / 255, CGFloat(hex >> 8 & 0xFF) / 255, CGFloat(hex & 0xFF) / 255, 1])!
 }
 
 // Draws into a bitmap of exactly `pixels` square, whatever the screen's scale.
 func png(pixels: Int, to path: String, draw: (NSRect) -> Void) throws {
-    let rep = NSBitmapImageRep(
-        bitmapDataPlanes: nil, pixelsWide: pixels, pixelsHigh: pixels, bitsPerSample: 8, samplesPerPixel: 4,
-        hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
-    rep.size = NSSize(width: pixels, height: pixels)
+    let context = CGContext(
+        data: nil, width: pixels, height: pixels, bitsPerComponent: 8, bytesPerRow: 0, space: srgb,
+        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
     NSGraphicsContext.saveGraphicsState()
-    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+    NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false)
     draw(NSRect(x: 0, y: 0, width: pixels, height: pixels))
     NSGraphicsContext.restoreGraphicsState()
-    try rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: path))
+    try NSBitmapImageRep(cgImage: context.makeImage()!).representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: path))
 }
 
 // The symbol in white, scaled to fit a square `box` wide and centred in `rect`.
@@ -45,7 +48,21 @@ func drawSymbol(_ name: String, box: CGFloat, in rect: NSRect) {
     image.draw(in: NSRect(x: rect.midX - size.width / 2, y: rect.midY - size.height / 2, width: size.width, height: size.height))
 }
 
-let gradient = NSGradient(starting: color(0x4150E4), ending: color(0x6E7DF8))!
+// The app icon's tile, measured on its 144-pixel key: 116 square with a 14 margin and corners of 26, filled from
+// bottom left to top right in the two colours of its fill (Resources/AppIcon.icon in Narwhal). src/keys/sandbox-key.ts
+// draws the same tile.
+let gradient = CGGradient(colorsSpace: srgb, colors: [color(0x3345D6), color(0x6172FF)] as CFArray, locations: [0, 1])!
+
+func drawTile(in rect: NSRect) {
+    let unit = rect.width / 144
+    let tile = rect.insetBy(dx: 14 * unit, dy: 14 * unit)
+    let context = NSGraphicsContext.current!.cgContext
+    context.saveGState()
+    context.addPath(CGPath(roundedRect: tile, cornerWidth: 26 * unit, cornerHeight: 26 * unit, transform: nil))
+    context.clip()
+    context.drawLinearGradient(gradient, start: CGPoint(x: tile.minX, y: tile.minY), end: CGPoint(x: tile.maxX, y: tile.maxY), options: [])
+    context.restoreGState()
+}
 
 for (action, symbol, key) in symbols {
     let folder = "\(plugin)/\(action)"
@@ -56,8 +73,8 @@ for (action, symbol, key) in symbols {
     guard key else { continue }
     for (pixels, suffix) in [(72, ""), (144, "@2x")] {
         try png(pixels: pixels, to: "\(folder)/key\(suffix).png") { rect in
-            gradient.draw(in: rect, angle: -45)
-            drawSymbol(symbol, box: rect.width * 0.44, in: rect)
+            drawTile(in: rect)
+            drawSymbol(symbol, box: rect.width * 0.4, in: rect)
         }
     }
 }
