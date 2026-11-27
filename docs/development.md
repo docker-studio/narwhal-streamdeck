@@ -23,6 +23,17 @@ npm run pack        # dist/com.docker.narwhal.streamdeck.streamDeckPlugin, with 
 To try the keys end to end you need a Narwhal that can be scripted: a release newer than 0.13.0, or a build of
 `docker/narwhal` from after [#475](https://github.com/docker/narwhal/pull/475).
 
+## Releasing
+
+Push a `v*` tag on a commit on `main`, such as `v0.2.0`. The release workflow tests the plugin, checks
+`THIRD_PARTY_NOTICES.txt` is current, packs it with the tag's version in the manifest, and publishes the
+`.streamDeckPlugin` and a `SHA256SUMS` as a GitHub release. Stream Deck versions are numbers only, so tags like
+`v0.2.0-beta` are refused. Running the workflow by hand from `main` packs the plugin as a workflow artifact without
+publishing.
+
+`package-lock.json` points at registry.npmjs.org, so the runner can install. If npm writes your own registry into it,
+put the public URLs back before committing.
+
 ## How it talks to Narwhal
 
 Each key runs `osascript` with one fixed script that sends Narwhal's `run command` with the key's words, the same words

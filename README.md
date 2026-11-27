@@ -32,6 +32,12 @@ things and starts sessions, but it can't approve or deny what an agent asks.
 The first key you press makes macOS ask whether Elgato Stream Deck may control Narwhal. Allow it. You can change your
 answer later in System Settings > Privacy & Security > Automation.
 
+To check a download, compare its checksum with the line in the release's `SHA256SUMS`:
+
+```sh
+shasum -a 256 com.docker.narwhal.streamdeck.streamDeckPlugin
+```
+
 To update, download the newer release and open it the same way.
 
 ## When a key fails

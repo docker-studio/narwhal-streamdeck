@@ -1,0 +1,141 @@
+name: release
+
+# Tests the plugin, packs it into com.docker.narwhal.streamdeck.streamDeckPlugin
+# with the version stamped into its manifest, and publishes it with a
+# SHA256SUMS as a GitHub release.
+#
+# Tag pushes (v*) publish. Manual runs, from main only, pack the plugin but only
+# upload it as a workflow artifact. Either way the commit must be on main.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to stamp into the manifest (defaults to package.json)
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check-ref:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          # Every branch, so origin/main is there to compare against.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the commit is on main
+        run: |
+          set -euo pipefail
+          case "${GITHUB_EVENT_NAME}:${GITHUB_REF}" in
+            push:refs/tags/v* | workflow_dispatch:refs/heads/main) ;;
+            *)
+              echo "::error::Only a v* tag or a manual run from main is packed, not ${GITHUB_EVENT_NAME} on ${GITHUB_REF}"
+              exit 1
+              ;;
+          esac
+          # Fully qualified, so a tag named origin/main cannot stand in for the branch.
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "::error::${GITHUB_SHA} is not on main"
+            exit 1
+          fi
+
+  release:
+    needs: check-ref
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          # The Node the manifest asks Stream Deck for.
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install
+        run: npm ci --ignore-scripts
+
+      - name: Resolve version
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            version="${GITHUB_REF_NAME#v}"
+          elif [ -n "$INPUT_VERSION" ]; then
+            version="$INPUT_VERSION"
+          else
+            version="$(node -p 'require("./package.json").version')"
+          fi
+          # Stream Deck versions are numbers only: 1.2.3, or 1.2.3.4.
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "::error::${version} is not a Stream Deck version (1.2.3 or 1.2.3.4)"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Test
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Check the notices are current
+        run: |
+          npm run notices
+          if ! git diff --exit-code THIRD_PARTY_NOTICES.txt; then
+            echo "::error::THIRD_PARTY_NOTICES.txt is out of date. Run npm run notices and commit it."
+            exit 1
+          fi
+
+      - name: Pack
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          npm run pack -- --version "$VERSION" --no-file-list
+          (cd dist && sha256sum com.docker.narwhal.streamdeck.streamDeckPlugin > SHA256SUMS)
+          cat dist/SHA256SUMS
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: narwhal-streamdeck-${{ steps.version.outputs.version }}
+          path: |
+            dist/com.docker.narwhal.streamdeck.streamDeckPlugin
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        # Releases are immutable once published, so the assets go up with the
+        # release, and a tag that already has one fails here.
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/com.docker.narwhal.streamdeck.streamDeckPlugin dist/SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Narwhal for Stream Deck ${VERSION}" --generate-notes
