@@ -67,7 +67,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
 
-Lucide, whose glyphs the key and action list icons are drawn from (scripts/icons.mjs, src/keys/agent-marks.ts)
+Lucide, for the category icon and the glyphs of agents without a mark (imgs/plugin/category-icon.svg, src/keys/agent-marks.ts)
 https://lucide.dev
 
 ISC License

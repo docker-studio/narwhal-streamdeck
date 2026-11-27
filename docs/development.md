@@ -47,8 +47,9 @@ The design is in [docs/superpowers/specs/2026-11-27-stream-deck-plugin-design.md
 
 Run each script from the repository root.
 
-- Key and action list icons: change a glyph in `scripts/icons.mjs` and run `node scripts/icons.mjs`. The glyphs follow
-  [Lucide](https://lucide.dev). The plugin icon and the Open Narwhal key are Narwhal's app icon.
+- Key and action list icons: they are the SF Symbols Narwhal shows for each command, listed in `scripts/icons.swift`.
+  After changing one, run `swiftc -O scripts/icons.swift -o /tmp/icons && /tmp/icons` on macOS 14 or later. The plugin
+  icon and the Open Narwhal key are Narwhal's app icon; the category icon is [Lucide](https://lucide.dev)'s bot.
 - Agent marks: they are copied from Narwhal into `assets/agents`, with their licences in `assets/agents/LICENSES.md`.
   After changing one, run `node scripts/agent-marks.mjs` to regenerate `src/keys/agent-marks.ts`.
 - `THIRD_PARTY_NOTICES.txt`: run `npm run notices` after changing a dependency or a vendored file. It lists the

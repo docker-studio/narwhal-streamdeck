@@ -36,7 +36,7 @@ export function sandboxKeyState(snapshot: Snapshot | undefined, name: string | u
 // Stream Deck draws key images with Qt SVG, which implements SVG Tiny 1.2: no nested <svg>, no clipPath, and no <tspan>
 // placed with x and y. Anything it skips draws nothing.
 
-// The other keys' gradient (scripts/icons.mjs), with a dark tile so marks in blue brand colours still stand out. In user
+// The other keys' gradient (scripts/icons.swift), with a dark tile so marks in blue brand colours still stand out. In user
 // space, so the corners that round a picture (pictureCorners) take the same colour as the key behind them.
 const background =
 	`<defs><linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="144" y2="144">` +

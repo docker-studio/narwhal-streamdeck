@@ -21,7 +21,7 @@ const vendored = [
 		licence: "assets/licenses/lit.txt"
 	},
 	{
-		title: "Lucide, whose glyphs the key and action list icons are drawn from (scripts/icons.mjs, src/keys/agent-marks.ts)",
+		title: "Lucide, for the category icon and the glyphs of agents without a mark (imgs/plugin/category-icon.svg, src/keys/agent-marks.ts)",
 		url: "https://lucide.dev",
 		licence: "assets/licenses/lucide.txt"
 	},

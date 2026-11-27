@@ -20,13 +20,13 @@ const { sandboxKeyImage } = await import(`data:text/javascript;base64,${Buffer.f
 const file = (name, type) => `data:${type};base64,${readFileSync(path.join(imgs, name)).toString("base64")}`;
 const keys = [
 	{ href: file("open/key@2x.png", "image/png") },
-	{ href: file("new-session/key.svg", "image/svg+xml") },
-	{ href: file("search/key.svg", "image/svg+xml") },
-	{ href: file("canned-prompt/key.svg", "image/svg+xml") },
+	{ href: file("new-session/key@2x.png", "image/png") },
+	{ href: file("search/key@2x.png", "image/png") },
+	{ href: file("canned-prompt/key@2x.png", "image/png") },
 	{ href: sandboxKeyImage({ kind: "sandbox", status: "running", agent: "Claude Code" }) },
 	{ href: sandboxKeyImage({ kind: "sandbox", status: "stopped", agent: "Codex" }) },
-	{ href: file("artifacts/key.svg", "image/svg+xml") },
-	{ href: file("quick-panel/key.svg", "image/svg+xml") }
+	{ href: file("artifacts/key@2x.png", "image/png") },
+	{ href: file("quick-panel/key@2x.png", "image/png") }
 ];
 
 const key = 150;
