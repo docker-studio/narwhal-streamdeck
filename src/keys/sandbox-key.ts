@@ -33,7 +33,13 @@ export function sandboxKeyState(snapshot: Snapshot | undefined, name: string | u
 	return { kind: "sandbox", status, agent: sandbox.agent };
 }
 
-const slate = "#2A2E40";
+// The other keys' gradient (scripts/icons.mjs), with a dark tile so marks in blue brand colours still stand out.
+const background =
+	`<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">` +
+	`<stop offset="0" stop-color="#4150E4"/><stop offset="1" stop-color="#6E7DF8"/></linearGradient></defs>` +
+	`<rect width="144" height="144" fill="url(#bg)"/>`;
+const tileColor = "#1B1E2B";
+const dotRing = "#5868EF";
 const dotColors: Record<SandboxStatus, string> = { running: "#34D399", stopped: "#9CA3AF", unknown: "#FBBF24" };
 const font = `font-family="-apple-system, system-ui, sans-serif" fill="#FFFFFF"`;
 
@@ -41,8 +47,8 @@ function escape(text: string): string {
 	return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function key(background: string, body: string): string {
-	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><rect width="144" height="144" fill="${background}"/>${body}</svg>`;
+function key(body: string): string {
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">${background}${body}</svg>`;
 	return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
@@ -72,18 +78,17 @@ function markBody({ color, mark }: AgentMark): string {
 function message(lines: string[], opacity = 1): string {
 	const top = 72 - (lines.length - 1) * 12;
 	const spans = lines.map((line, index) => `<tspan x="72" y="${top + index * 24}">${escape(line)}</tspan>`).join("");
-	return key(slate, `<text ${font} font-size="20" font-weight="600" text-anchor="middle" opacity="${opacity}">${spans}</text>`);
+	return key(`<text ${font} font-size="20" font-weight="600" text-anchor="middle" opacity="${opacity}">${spans}</text>`);
 }
 
 export function sandboxKeyImage(state: SandboxKeyState): string {
 	switch (state.kind) {
 		case "sandbox": {
 			const agent = agentMarks[state.agent] ?? fallbackAgentMark;
-			const tile = `<rect x="34" y="34" width="76" height="76" rx="18" fill="${agent.color}" fill-opacity="0.16"/>${markBody(agent)}`;
+			const tile = `<rect x="34" y="34" width="76" height="76" rx="18" fill="${tileColor}" fill-opacity="0.92"/>${markBody(agent)}`;
 			return key(
-				slate,
 				(state.status === "stopped" ? `<g opacity="0.5">${tile}</g>` : tile) +
-					`<circle cx="106" cy="38" r="10" fill="${dotColors[state.status]}" stroke="${slate}" stroke-width="4"/>`
+					`<circle cx="106" cy="38" r="10" fill="${dotColors[state.status]}" stroke="${dotRing}" stroke-width="4"/>`
 			);
 		}
 		case "missing":

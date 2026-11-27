@@ -45,8 +45,9 @@ A key missing a required setting shows the alert triangle when pressed and sends
 | stopped | its line says `stopped` | the agent's mark at half opacity, grey dot |
 | unknown | its line says `unknown` | the agent's mark, amber dot |
 
-The agent's mark is drawn as Narwhal's sidebar draws it: the logo in the agent's brand colour, 62% of a tile tinted in that
-colour at 16%, centred on the key, with the status dot on the tile's corner. Hermes is a picture filling its tile. An
+The agent's mark is drawn as Narwhal's sidebar draws it, the logo in the agent's brand colour at 62% of its tile, but the
+tile is dark and sits on the blue gradient every key has, so marks in blue brand colours still stand out. The tile is
+centred on the key, with the status dot on its corner. Hermes is a picture filling its tile. An
 agent with no mark (Droid, Shell, or one Narwhal doesn't know) gets the glyph Narwhal uses. The marks are copied from
 Narwhal into `assets/agents` (licences in `assets/agents/LICENSES.md`); `scripts/agent-marks.mjs` pairs them with
 Narwhal's agent names and colours in `src/keys/agent-marks.ts`.
