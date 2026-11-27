@@ -59,9 +59,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="640" v
 	</linearGradient>
 </defs>
 <rect width="2560" height="640" fill="url(#bg)"/>
-<text x="210" y="286" font-family="Onest" font-size="124" font-weight="600" fill="#fff">Narwhal</text>
-<rect x="745" y="198" width="318" height="70" rx="14" fill="#fff" fill-opacity="0.18"/>
-<text x="904" y="246" font-family="Onest" font-size="40" font-weight="500" fill="#fff" text-anchor="middle">Stream Deck</text>
+<text x="210" y="280" font-family="Onest" font-size="136" font-weight="600" fill="#fff">Narwhal</text>
+<rect x="776" y="211" width="270" height="61" rx="12" fill="#fff" fill-opacity="0.18"/>
+<text x="911" y="255" font-family="Onest" font-size="38" font-weight="500" fill="#fff" text-anchor="middle">Stream Deck</text>
 <text font-family="Onest" font-size="54" font-weight="400" fill="#fff" fill-opacity="0.92">
 	<tspan x="210" y="390">Open Narwhal, start sessions and see</tspan>
 	<tspan x="210" y="460">your sandboxes from the keys on your desk</tspan>
