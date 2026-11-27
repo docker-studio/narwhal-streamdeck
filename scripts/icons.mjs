@@ -1,10 +1,13 @@
-// Writes the action list icons (white on transparent, as Stream Deck requires) and the key images (white on Narwhal
-// blue) from one set of 24 × 24 stroke glyphs. Run with `node scripts/icons.mjs` after changing a glyph.
+// Writes the action list icons (white on transparent, as Stream Deck requires) and the key images (white on the
+// banner's blue gradient) from one set of 24 × 24 stroke glyphs. Run with `node scripts/icons.mjs` after changing a glyph.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const plugin = "com.docker.narwhal.streamdeck.sdPlugin";
-const blue = "#4553E8";
+const background =
+	`<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">` +
+	`<stop offset="0" stop-color="#4150E4"/><stop offset="1" stop-color="#6E7DF8"/></linearGradient></defs>` +
+	`<rect width="144" height="144" fill="url(#bg)"/>`;
 
 const glyphs = {
 	open: `<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>`,
@@ -27,7 +30,7 @@ function listIcon(glyph) {
 function keyImage(glyph) {
 	return (
 		`<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">` +
-		`<rect width="144" height="144" fill="${blue}"/>` +
+		background +
 		`<g transform="translate(42 42) scale(2.5)" ${stroke}>${glyph}</g></svg>\n`
 	);
 }
