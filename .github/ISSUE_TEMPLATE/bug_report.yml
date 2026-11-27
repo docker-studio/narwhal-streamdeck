@@ -1,0 +1,34 @@
+name: Bug report
+description: A Stream Deck key for Narwhal doesn't work the way it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Which key you pressed, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: narwhal-version
+    attributes:
+      label: Narwhal version
+      description: In Narwhal, Help > Copy Version Info copies the line with the Narwhal, macOS and sbx versions.
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin and Stream Deck versions
+      description: Both are in the Stream Deck app's settings.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Plugin log
+      description: >-
+        The newest file in
+        ~/Library/Application Support/com.elgato.StreamDeck/Plugins/com.docker.narwhal.streamdeck.sdPlugin/logs/.
+        It holds the reason a key showed the alert triangle.
+      render: text

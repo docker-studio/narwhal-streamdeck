@@ -9,7 +9,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "validate": "streamdeck validate com.docker.narwhal.streamdeck.sdPlugin",
-    "pack": "streamdeck pack com.docker.narwhal.streamdeck.sdPlugin --output dist --force"
+    "notices": "node scripts/third-party-notices.mjs",
+    "pack": "npm run build && cp THIRD_PARTY_NOTICES.txt com.docker.narwhal.streamdeck.sdPlugin/ && streamdeck pack com.docker.narwhal.streamdeck.sdPlugin --output dist --force"
   },
   "dependencies": {
     "@elgato/streamdeck": "3.0.6",
