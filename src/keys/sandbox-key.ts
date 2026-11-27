@@ -33,9 +33,13 @@ export function sandboxKeyState(snapshot: Snapshot | undefined, name: string | u
 	return { kind: "sandbox", status, agent: sandbox.agent };
 }
 
-// The other keys' gradient (scripts/icons.mjs), with a dark tile so marks in blue brand colours still stand out.
+// Stream Deck draws key images with Qt SVG, which implements SVG Tiny 1.2: no nested <svg>, no clipPath, and no <tspan>
+// placed with x and y. Anything it skips draws nothing.
+
+// The other keys' gradient (scripts/icons.mjs), with a dark tile so marks in blue brand colours still stand out. In user
+// space, so the corners that round a picture (pictureCorners) take the same colour as the key behind them.
 const background =
-	`<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">` +
+	`<defs><linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="144" y2="144">` +
 	`<stop offset="0" stop-color="#4150E4"/><stop offset="1" stop-color="#6E7DF8"/></linearGradient></defs>` +
 	`<rect width="144" height="144" fill="url(#bg)"/>`;
 const tileColor = "#1B1E2B";
@@ -52,33 +56,45 @@ function key(body: string): string {
 	return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
-// The mark fills 62% of its tile, as in Narwhal's sidebar; a picture fills the whole tile, clipped to its corners.
+// Fits a viewBox into the mark's 47 × 47 square, centred, as a transform.
+function place(viewBox: string): string {
+	const [minX, minY, width, height] = viewBox.split(/[\s,]+/).map(Number);
+	const scale = 47 / Math.max(width, height);
+	const x = 48.5 + (47 - width * scale) / 2 - minX * scale;
+	const y = 48.5 + (47 - height * scale) / 2 - minY * scale;
+	return `transform="translate(${x} ${y}) scale(${scale})"`;
+}
+
+// The parts of the tile's square outside its rounded corners, painted over a picture in the key's own gradient.
+const pictureCorners =
+	`<path fill="url(#bg)" d="M34 34H52A18 18 0 0 0 34 52Z"/><path fill="url(#bg)" d="M110 34V52A18 18 0 0 0 92 34Z"/>` +
+	`<path fill="url(#bg)" d="M110 110H92A18 18 0 0 0 110 92Z"/><path fill="url(#bg)" d="M34 110V92A18 18 0 0 0 52 110Z"/>`;
+
+// The mark fills 62% of its tile, as in Narwhal's sidebar; a picture fills the whole tile, with its corners rounded.
 function markBody({ color, mark }: AgentMark): string {
-	const place = `x="48.5" y="48.5" width="47" height="47"`;
 	switch (mark.type) {
 		case "path":
 			return (
-				`<svg ${place} viewBox="${mark.viewBox}"><g fill="${color}"${mark.evenOdd ? ` fill-rule="evenodd"` : ""}>` +
+				`<g ${place(mark.viewBox)} fill="${color}"${mark.evenOdd ? ` fill-rule="evenodd"` : ""}>` +
 				mark.paths.map((d) => `<path d="${d}"/>`).join("") +
-				`</g></svg>`
+				`</g>`
 			);
 		case "stroke":
 			return (
-				`<svg ${place} viewBox="0 0 24 24"><g fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` +
-				`${mark.body}</g></svg>`
+				`<g ${place("0 0 24 24")} fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` +
+				`${mark.body}</g>`
 			);
 		case "picture":
-			return (
-				`<clipPath id="tile"><rect x="34" y="34" width="76" height="76" rx="18"/></clipPath>` +
-				`<image href="${mark.href}" x="34" y="34" width="76" height="76" clip-path="url(#tile)"/>`
-			);
+			return `<image href="${mark.href}" x="34" y="34" width="76" height="76"/>${pictureCorners}`;
 	}
 }
 
 function message(lines: string[], opacity = 1): string {
-	const top = 72 - (lines.length - 1) * 12;
-	const spans = lines.map((line, index) => `<tspan x="72" y="${top + index * 24}">${escape(line)}</tspan>`).join("");
-	return key(`<text ${font} font-size="20" font-weight="600" text-anchor="middle" opacity="${opacity}">${spans}</text>`);
+	const top = 79 - (lines.length - 1) * 12;
+	const texts = lines
+		.map((line, index) => `<text x="72" y="${top + index * 24}" ${font} font-size="20" font-weight="600" text-anchor="middle">${escape(line)}</text>`)
+		.join("");
+	return key(`<g opacity="${opacity}">${texts}</g>`);
 }
 
 export function sandboxKeyImage(state: SandboxKeyState): string {

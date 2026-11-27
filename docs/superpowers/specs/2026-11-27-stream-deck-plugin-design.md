@@ -28,7 +28,7 @@ offers. Phase 2, a separate spec, adds read-only "needs you" and session status 
 | New Session | prompt, sandbox (both optional) | `new [--prompt P] [--sandbox S]` | its icon |
 | Search | query (optional) | `search [Q]` | its icon |
 | Canned Prompt | sandbox, prompt (both required), folder (optional), Ask before starting (off) | `start --sandbox S --prompt P [--folder F] [-y]`; a check mark when it started | its icon |
-| Sandbox | sandbox (required) | `open --sandbox S` | the sandbox's name as title; its agent and state on the image |
+| Sandbox | sandbox (required) | `open --sandbox S` | its agent and state on the image; the title is yours to set |
 | Artifacts | none | `artifacts` | its icon |
 | Quick Panel | none | `quick-panel` | its icon |
 
@@ -44,6 +44,10 @@ A key missing a required setting shows the alert triangle when pressed and sends
 | running | its line says `running` | the agent's mark, green dot |
 | stopped | its line says `stopped` | the agent's mark at half opacity, grey dot |
 | unknown | its line says `unknown` | the agent's mark, amber dot |
+| missing | Narwhal is running and lists no sandbox by that name | "Not found" |
+| narwhal off | Narwhal is not running | "Narwhal off", dimmed |
+| unavailable | Narwhal is not installed, cannot be scripted, or the poll failed | "Unavailable" |
+| unset | no sandbox chosen | "Choose a sandbox" |
 
 The agent's mark is drawn as Narwhal's sidebar draws it, the logo in the agent's brand colour at 62% of its tile, but the
 tile is dark and sits on the blue gradient every key has, so marks in blue brand colours still stand out. The tile is
@@ -51,10 +55,11 @@ centred on the key, with the status dot on its corner. Hermes is a picture filli
 agent with no mark (Droid, Shell, or one Narwhal doesn't know) gets the glyph Narwhal uses. The marks are copied from
 Narwhal into `assets/agents` (licences in `assets/agents/LICENSES.md`); `scripts/agent-marks.mjs` pairs them with
 Narwhal's agent names and colours in `src/keys/agent-marks.ts`.
-| missing | Narwhal is running and lists no sandbox by that name | "Not found" |
-| narwhal off | Narwhal is not running | "Narwhal off", dimmed |
-| unavailable | Narwhal is not installed, cannot be scripted, or the poll failed | "Unavailable" |
-| unset | no sandbox chosen | "Choose a sandbox" |
+
+Stream Deck draws key images with Qt SVG, which implements SVG Tiny 1.2 and silently skips what it doesn't support:
+nested `<svg>` elements, `clipPath`, and `<tspan>` placed with x and y. So a mark is a scaled `<g>`, Hermes's corners
+are painted over in the key's gradient, and each line of text is its own `<text>`. A test keeps those out of every
+image.
 
 ## Components
 

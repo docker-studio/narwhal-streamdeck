@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { agentMarks } from "../src/keys/agent-marks";
 import type { Snapshot } from "../src/narwhal/sandboxes";
-import { sandboxKeyImage, sandboxKeyState } from "../src/keys/sandbox-key";
+import { type SandboxKeyState, sandboxKeyImage, sandboxKeyState } from "../src/keys/sandbox-key";
 
 const snapshot: Snapshot = {
 	narwhal: "running",
@@ -73,6 +73,26 @@ describe("sandboxKeyImage", () => {
 
 	it("draws Hermes as its picture", () => {
 		expect(svg(sandboxKeyImage({ kind: "sandbox", status: "running", agent: "Hermes" }))).toContain('href="data:image/png;base64,');
+	});
+
+	it("uses only SVG that Stream Deck's renderer, Qt SVG Tiny 1.2, draws", () => {
+		const states: SandboxKeyState[] = [
+			...["Claude Code", "Codex", "Hermes", "Droid", "Something New"].map(
+				(agent): SandboxKeyState => ({ kind: "sandbox", status: "running", agent })
+			),
+			{ kind: "sandbox", status: "stopped", agent: "Devin" },
+			{ kind: "missing" },
+			{ kind: "narwhal-off" },
+			{ kind: "unavailable", message: "x" },
+			{ kind: "unset" },
+			{ kind: "loading" }
+		];
+		for (const state of states) {
+			const image = svg(sandboxKeyImage(state));
+			expect(image.match(/<svg[\s>]/g)).toHaveLength(1);
+			expect(image).not.toContain("<clipPath");
+			expect(image).not.toContain("<tspan");
+		}
 	});
 
 	it("names each other state", () => {
