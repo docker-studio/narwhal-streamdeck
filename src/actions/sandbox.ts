@@ -73,6 +73,5 @@ export class Sandbox extends SingletonAction<SandboxSettings> {
 
 	private async render(shown: Shown): Promise<void> {
 		await shown.action.setImage(sandboxKeyImage(sandboxKeyState(shown.snapshot, shown.name)));
-		await shown.action.setTitle(shown.name?.trim() ?? "");
 	}
 }

@@ -23,8 +23,8 @@ const keys = [
 	{ href: file("new-session/key.svg", "image/svg+xml") },
 	{ href: file("search/key.svg", "image/svg+xml") },
 	{ href: file("canned-prompt/key.svg", "image/svg+xml") },
-	{ href: sandboxKeyImage({ kind: "sandbox", status: "running", agent: "Claude Code" }), title: "api" },
-	{ href: sandboxKeyImage({ kind: "sandbox", status: "stopped", agent: "Codex" }), title: "web" },
+	{ href: sandboxKeyImage({ kind: "sandbox", status: "running", agent: "Claude Code" }) },
+	{ href: sandboxKeyImage({ kind: "sandbox", status: "stopped", agent: "Codex" }) },
 	{ href: file("artifacts/key.svg", "image/svg+xml") },
 	{ href: file("quick-panel/key.svg", "image/svg+xml") }
 ];
@@ -35,17 +35,13 @@ const pad = 44;
 const deck = { x: 1590, y: 113, width: 4 * key + 3 * gap + 2 * pad, height: 2 * key + gap + 2 * pad };
 
 const keyTiles = keys
-	.map(({ href, title }, index) => {
+	.map(({ href }, index) => {
 		const x = deck.x + pad + (index % 4) * (key + gap);
 		const y = deck.y + pad + Math.floor(index / 4) * (key + gap);
 		return (
 			`<clipPath id="k${index}"><rect x="${x}" y="${y}" width="${key}" height="${key}" rx="22"/></clipPath>` +
 			`<g clip-path="url(#k${index})"><rect x="${x}" y="${y}" width="${key}" height="${key}" fill="#000"/>` +
-			`<image href="${href.replaceAll('"', "&quot;")}" x="${x}" y="${y}" width="${key}" height="${key}"/>` +
-			(title
-				? `<text x="${x + key / 2}" y="${y + key - 12}" font-family="Onest" font-size="22" font-weight="500" fill="#fff" text-anchor="middle">${title}</text>`
-				: "") +
-			`</g>`
+			`<image href="${href.replaceAll('"', "&quot;")}" x="${x}" y="${y}" width="${key}" height="${key}"/></g>`
 		);
 	})
 	.join("");
