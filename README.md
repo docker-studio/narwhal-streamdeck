@@ -46,7 +46,7 @@ npm run pack        # dist/com.docker.narwhal.streamdeck.streamDeckPlugin
 ```
 
 Key and list icons are generated: change a glyph in `scripts/icons.mjs` and run `node scripts/icons.mjs`. The glyphs
-follow [Lucide](https://lucide.dev) (ISC). The plugin icon is Narwhal's app icon. `ui/sdpi-components.js` is
+follow [Lucide](https://lucide.dev) (ISC). The plugin icon and the Open Narwhal key are Narwhal's app icon. `ui/sdpi-components.js` is
 [sdpi-components](https://sdpi-components.dev) v4.0.1, kept here so settings panels load nothing from the web.
 
 `npm audit` reports `zod` 3 under `@elgato/streamdeck`. The fix is `zod` 4, which the SDK doesn't support yet; the

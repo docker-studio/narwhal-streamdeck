@@ -37,8 +37,13 @@ function write(file, contents) {
 	writeFileSync(file, contents);
 }
 
+// Open Narwhal's key is Narwhal's app icon (key.png and key@2x.png), not a glyph.
+const keysFromAppIcon = new Set(["open"]);
+
 for (const [name, glyph] of Object.entries(glyphs)) {
 	write(path.join(plugin, "imgs/actions", name, "icon.svg"), listIcon(glyph));
-	write(path.join(plugin, "imgs/actions", name, "key.svg"), keyImage(glyph));
+	if (!keysFromAppIcon.has(name)) {
+		write(path.join(plugin, "imgs/actions", name, "key.svg"), keyImage(glyph));
+	}
 }
 write(path.join(plugin, "imgs/plugin/category-icon.svg"), listIcon(category));
