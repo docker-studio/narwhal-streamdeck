@@ -27,7 +27,12 @@ To try the keys end to end you need a Narwhal that can be scripted: a release ne
 
 Push a `v*` tag on a commit on `main`, such as `v0.2.0`. The release workflow tests the plugin, checks
 `THIRD_PARTY_NOTICES.txt` is current, packs it with the tag's version in the manifest, and publishes the
-`.streamDeckPlugin` and a `SHA256SUMS` as a GitHub release. Stream Deck versions are numbers only, so tags like
+`.streamDeckPlugin` and a `SHA256SUMS` as a GitHub release.
+
+`scripts/release-notes.sh` writes the release's notes: how to install it, the highlights in `docs/releases/<tag>.md`
+if you wrote some, and every commit since the release before, grouped as New, Fixed, Faster, Look and Behind the
+scenes by its Conventional Commits type. Run the workflow by hand first to read them in its artifact, before anyone sees
+them on the release. Stream Deck versions are numbers only, so tags like
 `v0.2.0-beta` are refused. Running the workflow by hand from `main` packs the plugin as a workflow artifact without
 publishing.
 
