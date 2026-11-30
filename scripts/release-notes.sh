@@ -32,8 +32,8 @@ echo "## Install"
 echo
 echo "**Plugin:** [${PLUGIN}](${DOWNLOAD}/${PLUGIN}) · **Checksums:** [SHA256SUMS](${DOWNLOAD}/SHA256SUMS)"
 echo
-echo "Needs the Stream Deck app 7.1 or newer on macOS 14 or newer, and a Narwhal that can be driven from Stream Deck:"
-echo "a release newer than 0.13.0. Open the file and Stream Deck installs the plugin, or updates the one you have."
+# One line per paragraph: GitHub shows each line break in a release's notes.
+echo "Needs the Stream Deck app 7.1 or newer on macOS 14 or newer, and a Narwhal that can be driven from Stream Deck: a release newer than 0.13.0. Open the file and Stream Deck installs the plugin, or updates the one you have."
 
 if [ -f "docs/releases/${TAG}.md" ]; then
 	echo
