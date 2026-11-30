@@ -46,8 +46,6 @@ the `narwhal` shell command takes (`start --sandbox api --prompt "…" -y`). The
 written into the script. Sandbox keys poll every 5 seconds while they are on screen, and only ask Narwhal for its
 sandboxes when it is already running, so they never launch it.
 
-The design is in [docs/superpowers/specs/2026-11-27-stream-deck-plugin-design.md](superpowers/specs/2026-11-27-stream-deck-plugin-design.md).
-
 ## Generated files
 
 Run each script from the repository root.
