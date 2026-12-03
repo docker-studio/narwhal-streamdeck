@@ -1,4 +1,4 @@
-![Narwhal for Stream Deck: open Narwhal, start sessions and see your sandboxes from the keys on your desk](.github/banner.png)
+![Project Narwhal for Stream Deck: open Narwhal, start sessions and see your sandboxes from the keys on your desk](.github/banner.png)
 
 Narwhal for Stream Deck puts [Narwhal](https://github.com/docker-studio/narwhal) on the keys of an Elgato Stream Deck.
 A key opens Narwhal, starts a session with a prompt you saved on it, or shows one of your sandboxes with its agent and
