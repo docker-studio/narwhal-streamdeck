@@ -58,6 +58,12 @@ Report security problems privately to [security@docker.com](mailto:security@dock
 
 To build the plugin yourself, see [docs/development.md](docs/development.md).
 
+## Status
+
+Narwhal for Stream Deck is an experiment from Docker Studio and isn't an official Docker product. It comes with no SLA,
+no support commitment and no roadmap, and Docker's SOC 2 and ISO certifications don't cover it. Features can change or
+go away between releases, and the project can stop at any time.
+
 ## License
 
 Proprietary, © Docker Inc. See [LICENSE](LICENSE). The plugin includes open-source software under its own licences,
